@@ -1,0 +1,63 @@
+# AxRevive - diamond-payment instant revive add-on for AxGraves
+#
+# HOW IT WORKS:
+# When a player opens their OWN grave (the death chest AxGraves spawns) and
+# places diamonds into it, this plugin watches for that deposit. Once enough
+# diamonds have been placed in to meet the player's current cost, we:
+#   1. remove that many diamonds from the grave
+#   2. (optionally) collect the rest of the grave's contents straight into
+#      the player's inventory
+#   3. teleport the player to the exact grave location
+#   4. double the cost for that player's NEXT revive
+#
+# Costs are PER PLAYER and persist in revive-data.yml. They only ever change
+# through a successful revive (doubles) or the /revive reset command.
+
+# what material counts as "payment"
+currency-material: DIAMOND
+
+# cost, in currency-material, of the first ever revive for a player
+base-cost: 1
+
+# multiplier applied to the cost after every successful revive (1 -> 2 -> 4 -> 8 ...)
+cost-multiplier: 2
+
+# safety cap so cost-multiplier can't run away forever (-1 = no cap)
+max-cost: 2048
+
+# once payment is met, should we also auto-collect whatever else is left in
+# the grave straight into the player's inventory (overflow drops on the ground)?
+auto-collect-remaining-items: true
+
+# should the player actually be teleported to the exact grave location as part
+# of the revive? (they have to already be close enough to have the grave GUI
+# open in the first place, so this mostly just snaps them to the exact block)
+teleport-on-revive: true
+
+# allow partial/overpaid deposits to carry over toward the NEXT revive instead
+# of being "wasted" once the current cost is met
+carry-over-excess-deposit: true
+
+scoreboard:
+  enabled: true
+  # only players who have revived at least once show up on the board
+  title: '&d&lRevive Cost'
+  update-interval-ticks: 40
+
+messages:
+  prefix: '&d&lAxRevive &7» '
+  not-your-grave: '&cYou can only pay into your own grave.'
+  deposit-progress: '&7Deposited &b%deposited%&7/&b%needed% &7diamonds toward your revive.'
+  revived: '&aYou paid &b%cost% diamond(s)&a and were revived! Next revive will cost &b%next-cost%&a.'
+  reset-self: '&aYour revive cost has been reset back to &b%cost%&a.'
+  reset-other: '&aReset &b%player%&a''s revive cost back to &b%cost%&a.'
+  reset-notice: '&7An admin reset your revive cost back to &b%cost%&a.'
+  cost-self: '&7Your next revive will cost &b%cost% %currency%&7.'
+  cost-other: '&7%player%&7''s next revive will cost &b%cost% %currency%&7.'
+  no-permission: '&cYou don''t have permission to do that.'
+  player-only: '&cYou must be a player to use this command.'
+  invalid-player: '&cCould not find player &b%player%&c.'
+  unknown-subcommand: '&cUsage: /revive <cost|reset> [player]'
+
+# do not edit
+version: 1

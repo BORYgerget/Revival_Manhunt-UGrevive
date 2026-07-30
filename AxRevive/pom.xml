@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dev.axrevive</groupId>
+    <artifactId>AxRevive</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>AxRevive</name>
+    <description>Diamond-payment revive add-on for AxGraves</description>
+
+    <build>
+        <finalName>${project.name}-${project.version}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- Not strictly required (we have no shaded deps) but harmless and
+                     keeps the door open if you add libraries later. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!--
+          AxGraves is NEVER published to any Maven repository (not Artillex's own repo,
+          not Central) - it's only ever distributed as a plain jar via GitHub Releases /
+          Modrinth / Spigot / BuiltByBit. That means this dependency can only be
+          resolved after YOU install the jar into your local Maven repo yourself, see
+          the "Building it" section of README.md. Set this to whatever version string
+          you used in that install:install-file command.
+        -->
+        <axgraves.version>1.28.1</axgraves.version>
+    </properties>
+
+    <repositories>
+        <!-- Paper API -->
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>1.20.4-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!--
+          AxGraves itself. "provided" because it will already be on the server's
+          plugins folder at runtime - we only need it on the compile classpath.
+          See README.md for the install:install-file command that makes this
+          resolvable locally.
+        -->
+        <dependency>
+            <groupId>com.artillexstudios</groupId>
+            <artifactId>AxGraves</artifactId>
+            <version>${axgraves.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+</project>
