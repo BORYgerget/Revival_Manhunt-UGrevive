@@ -1,0 +1,27 @@
+# Runtime software and downloaded mod binaries.
+/server.jar
+/fabric-server-launch.jar
+/libraries/
+/versions/
+/.fabric/
+/mods/
+
+# Runtime data and generated files.
+/logs/
+/crash-reports/
+/ops.json
+/whitelist.json
+/banned-players.json
+/banned-ips.json
+/usercache.json
+/world/level.dat*
+/world/session.lock
+/world/players/
+/world/dimensions/
+/world/manhunt.json
+/world/worldreset_*
+/world/skinrestorer/
+/config/axrevive-data.json
+/config/fagraves/
+/config/polymer/
+/config/skinrestorer/

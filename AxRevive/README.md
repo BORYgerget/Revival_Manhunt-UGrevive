@@ -8,6 +8,10 @@ A small companion plugin for **AxGraves** (Artillex Studios) that adds a
 > It is outdated and will not receive further updates or bug fixes. Its source
 > is available in the [Paper source archive](https://github.com/BORYgerget/axrevive/releases/download/v1.4.5/AxRevive-Paper-1.0.0-source.zip).
 > The maintained edition is the Fabric mod.
+>
+> **License:** No separate reuse license is provided for this legacy Paper
+> source. All rights remain reserved; do not copy, modify, or redistribute it
+> without permission.
 
 ## How it works
 

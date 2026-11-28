@@ -40,6 +40,13 @@ world/player data, and credentials; install those dependencies from their
 official sources. See the root [README](../README.md) for the legacy Paper
 plugin status, license scope, and project disclosure.
 
+For a complete Minecraft 26.3 server setup, use the sanitized
+[server pack](../AxRevive-Server-Pack/README.md) and its
+[mod/version manifest](../AxRevive-Server-Pack/mods-and-versions.md). The
+pack does not redistribute Minecraft or mod binaries. FaGraves is required
+and its jar metadata says `UNLICENSED`; get permission from its owner before
+using it.
+
 Use Java 25 and Gradle to build each version:
 
 ```bash
