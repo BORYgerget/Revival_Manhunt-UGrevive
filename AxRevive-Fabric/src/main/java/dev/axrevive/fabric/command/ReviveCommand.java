@@ -1,0 +1,86 @@
+package dev.axrevive.fabric.command;
+
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import dev.axrevive.fabric.AxReviveMod;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.UUID;
+
+public final class ReviveCommand {
+    private ReviveCommand() {
+    }
+
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("revive")
+            .executes(context -> {
+                ServerPlayer player = context.getSource().getPlayer();
+                return costFor(context, player.getUUID(), player.getName().getString());
+            })
+            .then(Commands.literal("cost")
+                .executes(context -> {
+                    ServerPlayer player = context.getSource().getPlayer();
+                    return costFor(context, player.getUUID(), player.getName().getString());
+                })
+                .then(Commands.argument("player", StringArgumentType.word())
+                    .executes(context -> costFor(context,
+                        resolvePlayerUuid(context.getArgument("player", String.class)),
+                        context.getArgument("player", String.class)))))
+            .then(Commands.literal("reset")
+                .executes(context -> {
+                    ServerPlayer player = context.getSource().getPlayer();
+                    return resetFor(context, player.getUUID(), player.getName().getString());
+                })
+                .then(Commands.argument("player", StringArgumentType.word())
+                    .executes(context -> resetFor(context,
+                        resolvePlayerUuid(context.getArgument("player", String.class)),
+                        context.getArgument("player", String.class)))))
+            .then(Commands.literal("status")
+                .executes(context -> {
+                    ServerPlayer player = context.getSource().getPlayer();
+                    return statusFor(context, player.getUUID(), player.getName().getString());
+                })));
+    }
+
+    private static int costFor(CommandContext<CommandSourceStack> context, UUID targetUuid, String targetName) {
+        int cost = AxReviveMod.DATA_MANAGER.getCurrentCost(targetUuid);
+        context.getSource().sendSuccess(
+            () -> Component.literal("Current revive cost for " + targetName + ": " + cost),
+            false
+        );
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int resetFor(CommandContext<CommandSourceStack> context, UUID targetUuid, String targetName) {
+        AxReviveMod.DATA_MANAGER.reset(targetUuid);
+        context.getSource().sendSuccess(
+            () -> Component.literal("Revive cost reset for " + targetName + "."),
+            false
+        );
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int statusFor(CommandContext<CommandSourceStack> context, UUID targetUuid, String targetName) {
+        int cost = AxReviveMod.DATA_MANAGER.getCurrentCost(targetUuid);
+        context.getSource().sendSuccess(
+            () -> Component.literal(targetName + " has current revive cost " + cost + "."),
+            false
+        );
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static UUID resolvePlayerUuid(String playerName) {
+        ServerPlayer player = AxReviveMod.getServer() != null
+            ? AxReviveMod.getServer().getPlayerList().getPlayerByName(playerName)
+            : null;
+        if (player == null) {
+            return UUID.nameUUIDFromBytes(("OfflinePlayer:" + playerName).getBytes());
+        }
+        return player.getUUID();
+    }
+}
