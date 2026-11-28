@@ -3,6 +3,7 @@
   "package": "dev.axrevive.fabric.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "FoodDataAccessor",
     "PortalProcessorMixin",
     "GraveContainerMixin",
     "WorldResetMixin"
