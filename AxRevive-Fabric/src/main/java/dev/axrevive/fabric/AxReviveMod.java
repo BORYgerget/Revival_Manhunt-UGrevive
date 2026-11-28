@@ -5,6 +5,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -16,6 +17,7 @@ public class AxReviveMod implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("AxRevive");
     public static final AxReviveConfig CONFIG = AxReviveConfig.load();
     public static final ReviveDataManager DATA_MANAGER = new ReviveDataManager();
+    public static final GraveDepositTracker DEPOSIT_TRACKER = new GraveDepositTracker();
     private static MinecraftServer server;
 
     @Override
@@ -41,6 +43,7 @@ public class AxReviveMod implements ModInitializer {
         });
 
         ServerLifecycleEvents.SERVER_STARTED.register(AxReviveMod::setServer);
+        ServerTickEvents.END_SERVER_TICK.register(DEPOSIT_TRACKER::tick);
         LOGGER.info("AxRevive Fabric mod initialized.");
     }
 

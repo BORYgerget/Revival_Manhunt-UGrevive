@@ -20,6 +20,7 @@ public class ReviveDataManager {
     private static final Path DATA_PATH = FabricLoader.getInstance().getConfigDir().resolve("axrevive-data.json");
 
     private final Map<UUID, Integer> currentCosts = new HashMap<>();
+    private final Map<UUID, Integer> pendingDeposits = new HashMap<>();
 
     public ReviveDataManager() {
         load();
@@ -77,13 +78,29 @@ public class ReviveDataManager {
         int current = getCurrentCost(uuid);
         int multiplier = AxReviveMod.CONFIG.getMultiplier();
         int maxCost = AxReviveMod.CONFIG.getMaxCost();
-        int nextCost = maxCost > 0 ? Math.min(current * multiplier, maxCost) : current * multiplier;
-        currentCosts.put(uuid, Math.max(1, nextCost));
+        long nextCost = (long) current * multiplier;
+        if (maxCost > 0) {
+            nextCost = Math.min(nextCost, maxCost);
+        }
+        currentCosts.put(uuid, (int) Math.max(1, Math.min(nextCost, Integer.MAX_VALUE)));
         save();
     }
 
     public void reset(UUID uuid) {
         currentCosts.remove(uuid);
+        pendingDeposits.remove(uuid);
         save();
+    }
+
+    public int getPendingDeposit(UUID uuid) {
+        return pendingDeposits.getOrDefault(uuid, 0);
+    }
+
+    public void setPendingDeposit(UUID uuid, int amount) {
+        if (amount <= 0) {
+            pendingDeposits.remove(uuid);
+        } else {
+            pendingDeposits.put(uuid, amount);
+        }
     }
 }

@@ -9,6 +9,9 @@
   ],
   "license": "MIT",
   "environment": "server",
+  "mixins": [
+    "axrevive.mixins.json"
+  ],
   "entrypoints": {
     "main": [
       "dev.axrevive.fabric.AxReviveMod"
