@@ -24,6 +24,10 @@ redistribute Minecraft or third-party mod binaries, saved worlds, player data,
 or server secrets. Install the listed software and mods from their official
 sources.
 
+The [third-party notices](./THIRD_PARTY_NOTICES.md) identify external
+dependencies and clarify that their projects remain under their owners'
+licenses.
+
 ## Legacy Paper plugin
 
 The original Paper plugin (v1.0.0) is available as the
@@ -35,6 +39,12 @@ revival. It is outdated and will not receive further updates or bug fixes.
 
 This project is almost 100% vibe-coded. Expect bugs; test carefully and keep
 backups before using it on a live server.
+
+## Licensing
+
+The Fabric mod and sanitized server setup pack are MIT-licensed; see their
+individual `LICENSE` files. The archived Paper plugin source has no separate
+reuse license.
 
 ## Build
 

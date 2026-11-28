@@ -38,7 +38,7 @@ with configuration, datapacks, a startup script, and a mod/version manifest.
 It intentionally excludes Minecraft and third-party mod binaries,
 world/player data, and credentials; install those dependencies from their
 official sources. See the root [README](../README.md) for the legacy Paper
-plugin status and project disclosure.
+plugin status, license scope, and project disclosure.
 
 Use Java 25 and Gradle to build each version:
 

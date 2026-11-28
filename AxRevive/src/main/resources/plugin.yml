@@ -2,7 +2,7 @@ name: AxRevive
 version: '${project.version}'
 main: dev.axrevive.AxRevive
 api-version: '1.20'
-author: YourName
+author: BORYgerget
 description: Pay diamonds into your open death chest to instantly get revived. Doubling cost each time.
 
 depend: [AxGraves]

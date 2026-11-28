@@ -36,9 +36,10 @@ management server. Change these settings deliberately before deployment.
 - AxRevive is configured for diamond grave deposits, automatic item collection,
   revival teleporting, and a 2x next-cost multiplier.
 - The WorldReset configuration has no private world seed; set one if desired.
-- The datapacks provide the WorldReset lobby dimension and compass reissue
-  behavior. The old tick function that forced the border to 6000 is not
-  enabled, so it will not override a border restored by AxRevive.
+- The included datapack reissues hunter compasses. The old tick function that
+  forced the border to 6000 is not enabled, so it will not override a border
+  restored by AxRevive. Configure any WorldReset lobby datapack required by
+  your chosen WorldReset setup separately.
 
 ## Privacy and redistribution
 
