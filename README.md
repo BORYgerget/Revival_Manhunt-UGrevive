@@ -16,7 +16,7 @@ health, hunger, advancements, and the world border when a WorldReset completes.
 
 Download the Minecraft 26.3
 [Easy Revival Manhunt server setup](https://github.com/BORYgerget/axrevive/releases/download/v1.5.0/Easy-Revival-Manhunt-Server-Setup-26.3.zip)
-from the [latest release](https://github.com/BORYgerget/axrevive/releases/latest),
+from the [v1.5.0 release](https://github.com/BORYgerget/axrevive/releases/tag/v1.5.0),
 then follow the [installation guide](./Easy-Revival-Manhunt/README.md).
 The release pack includes the UGRevive jar but not Minecraft or third-party
 mod binaries. Its installer retrieves compatible mod files from Modrinth and
