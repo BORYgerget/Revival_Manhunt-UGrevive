@@ -48,7 +48,7 @@ public class ReviveDataManager {
                 }
             }
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to read AxRevive data", e);
+            throw new IllegalStateException("Unable to read UGRevive data", e);
         }
     }
 
@@ -61,7 +61,7 @@ public class ReviveDataManager {
             }
             Files.writeString(DATA_PATH, GSON.toJson(serializable, MAP_TYPE), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to save AxRevive data", e);
+            throw new IllegalStateException("Unable to save UGRevive data", e);
         }
     }
 

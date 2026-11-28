@@ -2,12 +2,14 @@ package dev.axrevive.fabric;
 
 import dev.axrevive.fabric.command.ReviveCommand;
 import dev.axrevive.fabric.mixin.FoodDataAccessor;
+import eu.pb4.graves.GravesApi;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
@@ -26,7 +28,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 public class AxReviveMod implements ModInitializer {
-    public static final Logger LOGGER = LoggerFactory.getLogger("AxRevive");
+    public static final Logger LOGGER = LoggerFactory.getLogger("UGRevive");
     public static final AxReviveConfig CONFIG = AxReviveConfig.load();
     public static final ReviveDataManager DATA_MANAGER = new ReviveDataManager();
     public static final GraveDepositTracker DEPOSIT_TRACKER = new GraveDepositTracker();
@@ -67,14 +69,31 @@ public class AxReviveMod implements ModInitializer {
             MANHUNT_COMPASS_MANAGER.onCompassUse(player, world, hand);
             return InteractionResult.PASS;
         });
+        UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
+            if (world.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
+                return InteractionResult.PASS;
+            }
+
+            var heldItem = player.getItemInHand(hand);
+            if (!DEPOSIT_TRACKER.isCurrency(heldItem)) {
+                return InteractionResult.PASS;
+            }
+
+            var grave = GravesApi.getGraveAt(world.dimension().identifier(), hitResult.getBlockPos());
+            if (grave.isEmpty()) {
+                return InteractionResult.PASS;
+            }
+
+            DEPOSIT_TRACKER.deposit(grave.get(), serverPlayer, hand);
+            return InteractionResult.SUCCESS;
+        });
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             setServer(server);
             SCOREBOARD_MANAGER.refreshCurrent();
         });
-        ServerTickEvents.END_SERVER_TICK.register(DEPOSIT_TRACKER::tick);
         ServerTickEvents.END_SERVER_TICK.register(SCOREBOARD_MANAGER::tick);
-        LOGGER.info("AxRevive Fabric mod initialized.");
+        LOGGER.info("UGRevive Fabric mod initialized.");
     }
 
     public static MinecraftServer getServer() {

@@ -116,16 +116,16 @@ public final class RunnerSpectatorManager {
                 try {
                     RunnerState state = entry.getValue();
                     if (state == null || !GameType.isValidId(state.gameModeId)) {
-                        AxReviveMod.LOGGER.warn("Skipping invalid AxRevive runner state for {}.", entry.getKey());
+                        AxReviveMod.LOGGER.warn("Skipping invalid UGRevive runner state for {}.", entry.getKey());
                         continue;
                     }
                     runnerStates.put(UUID.fromString(entry.getKey()), state);
                 } catch (IllegalArgumentException e) {
-                    AxReviveMod.LOGGER.warn("Skipping invalid AxRevive runner UUID {}.", entry.getKey());
+                    AxReviveMod.LOGGER.warn("Skipping invalid UGRevive runner UUID {}.", entry.getKey());
                 }
             }
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to read AxRevive runner data", e);
+            throw new IllegalStateException("Unable to read UGRevive runner data", e);
         }
     }
 
@@ -138,7 +138,7 @@ public final class RunnerSpectatorManager {
             }
             Files.writeString(DATA_PATH, GSON.toJson(serializable, MAP_TYPE), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to save AxRevive runner data", e);
+            throw new IllegalStateException("Unable to save UGRevive runner data", e);
         }
     }
 

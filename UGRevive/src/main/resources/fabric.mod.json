@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "id": "axrevive",
+  "id": "ugrevive",
   "version": "${version}",
-  "name": "AxRevive",
-  "description": "A Fabric revive companion for FaGraves.",
+  "name": "UGRevive",
+  "description": "Server-side revives for Universal Graves, with ManHunt and WorldReset integrations.",
   "authors": [
     "BORYgerget"
   ],
   "license": "MIT",
   "environment": "server",
   "mixins": [
-    "axrevive.mixins.json"
+    "ugrevive.mixins.json"
   ],
   "entrypoints": {
     "main": [
@@ -21,6 +21,7 @@
     "fabricloader": ">=0.19.3",
     "minecraft": "~${minecraft_version}",
     "java": ">=25",
-    "fagraves": ">=0.1.1"
+    "fabric-api": "*",
+    "universal-graves": ">=3.12.0"
   }
 }

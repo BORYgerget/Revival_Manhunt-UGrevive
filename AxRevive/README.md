@@ -7,7 +7,10 @@ A small companion plugin for **AxGraves** (Artillex Studios) that adds a
 > works with AxGraves only and provides a simpler plugin-form revival system.
 > It is outdated and will not receive further updates or bug fixes. Its source
 > is available in the [Paper source archive](https://github.com/BORYgerget/axrevive/releases/download/v1.4.5/AxRevive-Paper-1.0.0-source.zip).
-> The maintained edition is the Fabric mod.
+> The maintained project is [Easy Revival Manhunt](../README.md), a
+> preconfigured Fabric server setup centered on [UGRevive](../UGRevive/README.md).
+> It supports multiple runners, Universal Graves, and WorldReset resets; this
+> legacy Paper source does not provide those integrations.
 >
 > **License:** No separate reuse license is provided for this legacy Paper
 > source. All rights remain reserved; do not copy, modify, or redistribute it

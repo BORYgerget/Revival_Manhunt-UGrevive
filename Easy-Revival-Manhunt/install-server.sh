@@ -19,6 +19,11 @@ if ! command -v curl >/dev/null 2>&1; then
   exit 1
 fi
 
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Python 3 is required to download and verify the server mods." >&2
+  exit 1
+fi
+
 if [[ -e fabric-server-launch.jar || -e server.jar || -d libraries || -d versions ]]; then
   echo "A server launcher or Minecraft server jar already exists here." >&2
   echo "Move it elsewhere before running this installer; existing files are not overwritten." >&2
@@ -37,5 +42,5 @@ java -jar "$installer" server \
   -loader 0.20.1 \
   -downloadMinecraft
 
-mkdir -p mods
-echo "Fabric server installed. Add the mod jars listed in mods-and-versions.md to ./mods."
+python3 install-mods.py
+echo "Fabric server and Easy Revival Manhunt mods are installed."

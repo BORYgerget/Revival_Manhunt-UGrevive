@@ -5,7 +5,6 @@
   "mixins": [
     "FoodDataAccessor",
     "PortalProcessorMixin",
-    "GraveContainerMixin",
     "WorldResetMixin"
   ],
   "injectors": {

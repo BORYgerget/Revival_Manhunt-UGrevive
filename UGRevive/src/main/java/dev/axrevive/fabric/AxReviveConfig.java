@@ -31,7 +31,7 @@ public class AxReviveConfig {
                     config = loaded;
                 }
             } catch (IOException e) {
-                throw new IllegalStateException("Unable to read AxRevive config", e);
+                throw new IllegalStateException("Unable to read UGRevive config", e);
             }
         } else {
             save(config);
@@ -44,7 +44,7 @@ public class AxReviveConfig {
             Files.createDirectories(CONFIG_PATH.getParent());
             Files.writeString(CONFIG_PATH, GSON.toJson(config, AxReviveConfig.class), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to save AxRevive config", e);
+            throw new IllegalStateException("Unable to save UGRevive config", e);
         }
     }
 

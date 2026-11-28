@@ -7,16 +7,21 @@ def fabricApiVersions = [
     "26.2": "0.158.0+26.2",
     "26.3": "0.167.0+26.3"
 ]
+def universalGravesVersions = [
+    "26.2": "3.12.0+26.2",
+    "26.3": "3.13.0+26.3"
+]
 def fabricApiVersion = fabricApiVersions[minecraftVersion]
+def universalGravesVersion = universalGravesVersions[minecraftVersion]
 
-if (fabricApiVersion == null) {
+if (fabricApiVersion == null || universalGravesVersion == null) {
     throw new GradleException("Unsupported Minecraft version: ${minecraftVersion}. Use 26.2 or 26.3.")
 }
 
 version = "${providers.gradleProperty('mod_version').get()}+mc${minecraftVersion}"
 group = providers.gradleProperty("group").get()
 base {
-    archivesName = "AxRevive-fabric-mc${minecraftVersion}"
+    archivesName = "UGRevive-fabric-mc${minecraftVersion}"
 }
 
 repositories {
@@ -27,12 +32,16 @@ repositories {
     maven {
         url = "https://maven.fabricmc.net/"
     }
+    maven {
+        url = "https://api.modrinth.com/maven"
+    }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraftVersion}"
     implementation "net.fabricmc:fabric-loader:${providers.gradleProperty('loader_version').get()}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+    implementation "maven.modrinth:universal-graves:${universalGravesVersion}"
 }
 
 processResources {

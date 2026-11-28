@@ -106,7 +106,12 @@ public final class ManhuntCompassManager {
 
     private boolean isHunterCompass(ItemStack stack) {
         CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
-        return customData != null && customData.copyTag().contains("huntercompass");
+        if (customData == null) {
+            return false;
+        }
+
+        var tags = customData.copyTag();
+        return tags.contains("huntercompass") || tags.contains("Manhunt_tracker");
     }
 
     private record PortalTarget(ServerPlayer runner, BlockPos position) {

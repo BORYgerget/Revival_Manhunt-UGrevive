@@ -16,7 +16,7 @@ public abstract class WorldResetMixin {
     }
 
     @Inject(method = "resetWorlds", at = @At("RETURN"), remap = false)
-    private void axrevive$finishAxReviveReset(CallbackInfo callbackInfo) {
+    private void ugrevive$finishReset(CallbackInfo callbackInfo) {
         AxReviveMod.onWorldReset();
     }
 }

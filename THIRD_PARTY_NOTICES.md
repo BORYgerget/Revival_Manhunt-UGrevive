@@ -1,35 +1,35 @@
 # Third-party names and dependencies
 
-AxRevive is an independent project and is not affiliated with or endorsed by
-the projects listed here. Product and project names are used only to identify
-compatibilities and dependencies.
+Easy Revival Manhunt and UGRevive are independent projects and are not
+affiliated with or endorsed by the projects listed here. Names and links
+identify compatibility, optional features, and dependencies only.
 
-The Fabric mod directly requires FaGraves and can optionally integrate with
-ManHunt and WorldReset. The sample server manifest also lists Fabric API,
-Fabric Language Kotlin, Custom Piglin Bartering, Player Roles, Polymer, and
-SkinRestorer. Their owners retain all rights to their respective projects.
-The server setup archive does not include their mod binaries; obtain each
-dependency from its upstream page and follow its own license and terms.
+The server setup archive includes UGRevive, but not third-party mod binaries.
+The installer fetches the pinned profile from Modrinth and the WorldReset
+GitHub release when run. Third-party projects retain their own licenses and
+terms; review them before installing, modifying, or redistributing those
+projects.
 
-| Project | Upstream page |
-|---|---|
-| AxGraves (legacy Paper plugin dependency) | [GitHub releases](https://github.com/Artillex-Studios/AxGraves/releases) |
-| Custom Piglin Bartering | [Modrinth](https://modrinth.com/mod/custom-piglin-bartering) |
-| FaGraves | [Modrinth](https://modrinth.com/mod/fagraves) |
-| Fabric API | [Modrinth](https://modrinth.com/mod/fabric-api) |
-| Fabric Language Kotlin | [Modrinth](https://modrinth.com/mod/fabric-language-kotlin) |
-| ManHunt | [Modrinth](https://modrinth.com/datapack/manhunt_pack/versions) |
-| Player Roles | [Modrinth](https://modrinth.com/mod/player-roles) |
-| Polymer | [GitHub](https://github.com/Patbox/polymer) |
-| SkinRestorer | [Modrinth](https://modrinth.com/mod/skinrestorer) |
-| WorldReset | [GitHub](https://github.com/Libreh/Worldless) |
+| Project | Use | Upstream page |
+|---|---|---|
+| Fabric API | Required Fabric mod API | [Modrinth](https://modrinth.com/mod/fabric-api) |
+| Universal Graves | Required grave mod | [Modrinth](https://modrinth.com/mod/universal-graves) · [source](https://github.com/Patbox/UniversalGraves) |
+| Polymer | Universal Graves dependency | [Modrinth](https://modrinth.com/mod/polymer) · [source](https://github.com/Patbox/polymer) |
+| ManHunt | Manhunt roles and runner integration | [Modrinth](https://modrinth.com/datapack/manhunt_pack) · [source](https://github.com/Lucasv-github/Manhunt) |
+| WorldReset | Optional in-place world resets | [GitHub](https://github.com/Libreh/WorldReset) |
+| Fabric Language Kotlin | WorldReset dependency | [Modrinth](https://modrinth.com/mod/fabric-language-kotlin) |
+| Player Roles | Optional server roles | [Modrinth](https://modrinth.com/mod/player-roles) |
+| Custom Piglin Bartering | Optional server gameplay feature | [Modrinth](https://modrinth.com/mod/custom-piglin-bartering) |
+| SkinRestorer | Optional offline-mode skin restoration | [Modrinth](https://modrinth.com/mod/skinrestorer) |
+| AxGraves | Legacy Paper plugin dependency only | [GitHub releases](https://github.com/Artillex-Studios/AxGraves/releases) |
 
-FaGraves' jar metadata declares `UNLICENSED`. This repository does not include
-its jar or copied default configuration files; check with its owner regarding
-the license and permissions before using or redistributing it.
+Universal Graves and Polymer use LGPL-3.0-only terms; WorldReset uses
+LGPL-3.0. Other license information and pinned versions are listed in the
+[server mod manifest](./Easy-Revival-Manhunt/mods-and-versions.md). These
+labels are provided for convenience and are not legal advice.
 
-The legacy Paper plugin depends on AxGraves. AxGraves is a separate project
-owned by Artillex Studios. The setup pack also links to the official
+The legacy Paper plugin depends on AxGraves, a separate project owned by
+Artillex Studios. The setup also uses the official
 [Fabric server installer](https://fabricmc.net/use/server/), which obtains
 Minecraft server files from their official distribution channels. Mojang's
 [Minecraft EULA](https://www.minecraft.net/eula) applies to Minecraft.
