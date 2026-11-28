@@ -1,0 +1,62 @@
+plugins {
+    id "net.fabricmc.fabric-loom" version "1.15.5"
+}
+
+def minecraftVersion = providers.gradleProperty("minecraft_version").getOrElse("26.2")
+def fabricApiVersions = [
+    "26.2": "0.158.0+26.2",
+    "26.3": "0.167.0+26.3"
+]
+def fabricApiVersion = fabricApiVersions[minecraftVersion]
+
+if (fabricApiVersion == null) {
+    throw new GradleException("Unsupported Minecraft version: ${minecraftVersion}. Use 26.2 or 26.3.")
+}
+
+version = "${providers.gradleProperty('mod_version').get()}+mc${minecraftVersion}"
+group = providers.gradleProperty("group").get()
+base {
+    archivesName = "AxRevive-fabric-mc${minecraftVersion}"
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = "https://libraries.minecraft.net/"
+    }
+    maven {
+        url = "https://maven.fabricmc.net/"
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    implementation "net.fabricmc:fabric-loader:${providers.gradleProperty('loader_version').get()}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version", minecraftVersion
+
+    filesMatching("fabric.mod.json") {
+        expand(
+            "version": project.version,
+            "minecraft_version": minecraftVersion
+        )
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+}
+
+configurations.compileClasspath {
+    exclude group: "org.lwjgl", module: "lwjgl-freetype"
+}

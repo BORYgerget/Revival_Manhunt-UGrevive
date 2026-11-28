@@ -31,6 +31,9 @@ The built jar will be created at:
 AxRevive/target/AxRevive-1.0.0.jar
 ```
 
+The Fabric build is maintained separately in [AxRevive-Fabric](./AxRevive-Fabric/README.md)
+and can be built for Minecraft 26.2 or 26.3.
+
 ## Notes
 
 - AxGraves must be installed on the server for this plugin to work.

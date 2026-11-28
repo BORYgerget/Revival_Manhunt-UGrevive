@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "axrevive",
+  "version": "${version}",
+  "name": "AxRevive",
+  "description": "A Fabric revive companion for FaGraves.",
+  "authors": [
+    "BORYgerget"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "dev.axrevive.fabric.AxReviveMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fagraves": ">=0.1.1"
+  }
+}
