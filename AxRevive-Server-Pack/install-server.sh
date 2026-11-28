@@ -19,7 +19,7 @@ if ! command -v curl >/dev/null 2>&1; then
   exit 1
 fi
 
-if [[ -e fabric-server-launch.jar || -e server.jar ]]; then
+if [[ -e fabric-server-launch.jar || -e server.jar || -d libraries || -d versions ]]; then
   echo "A server launcher or Minecraft server jar already exists here." >&2
   echo "Move it elsewhere before running this installer; existing files are not overwritten." >&2
   exit 1

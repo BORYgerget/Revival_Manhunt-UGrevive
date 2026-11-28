@@ -1,11 +1,11 @@
 # Minecraft 26.3 server mod manifest
 
-Tested server profile: Minecraft Java 26.3, Java 25, Fabric Loader 0.20.1.
+Recommended server profile: Minecraft Java 26.3, Java 25, Fabric Loader 0.20.1.
 The setup pack does not redistribute any of these mod binaries. Download
 server-compatible files from the linked project pages and check each project's
 current compatibility and license terms.
 
-| Mod | Tested version | Role | Project/download page | Jar-declared license |
+| Mod | Recommended version | Role | Project/download page | Jar-declared license |
 |---|---|---|---|---|
 | AxRevive | 1.4.5+mc26.3 | Required | [GitHub release](https://github.com/BORYgerget/axrevive/releases/tag/v1.4.5) | MIT |
 | FaGraves | 0.1.1 | Required by AxRevive | [Modrinth](https://modrinth.com/mod/fagraves) | UNLICENSED |

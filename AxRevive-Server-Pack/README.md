@@ -32,7 +32,7 @@ secrets.
 6. Start the server with `bash start.sh`. Add trusted players to the whitelist
    and grant operator access through the server console.
 
-The tested mod versions and their roles, project links, and jar-declared
+The recommended mod versions and their roles, project links, and jar-declared
 licenses are in the manifest. AxRevive requires FaGraves; its jar metadata
 declares `UNLICENSED`, and it is not included here. Obtain permission from
 the FaGraves owner before use. ManHunt and WorldReset provide optional AxRevive
