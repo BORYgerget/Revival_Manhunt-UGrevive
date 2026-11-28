@@ -73,7 +73,9 @@ public class AxReviveConfig {
     }
 
     public String getCurrencyMaterial() {
-        return currencyMaterial;
+        return currencyMaterial == null || currencyMaterial.isBlank()
+            ? "minecraft:diamond"
+            : currencyMaterial.trim();
     }
 
     public void setCurrencyMaterial(String currencyMaterial) {
