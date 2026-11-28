@@ -9,29 +9,28 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(Entity.class)
-public abstract class EntityPortalMixin {
-    @Inject(method = "teleportToPortalDestination", at = @At("HEAD"))
+@Mixin(PortalProcessor.class)
+public abstract class PortalProcessorMixin {
+    @Inject(method = "getPortalDestination", at = @At("RETURN"))
     private void axrevive$recordRunnerPortal(
         ServerLevel source,
-        TeleportTransition transition,
-        CallbackInfo callbackInfo
+        Entity entity,
+        CallbackInfoReturnable<TeleportTransition> callbackInfo
     ) {
-        Entity entity = (Entity) (Object) this;
+        TeleportTransition transition = callbackInfo.getReturnValue();
         if (!(entity instanceof ServerPlayer player)
+            || transition == null
             || source.dimension().equals(transition.newLevel().dimension())) {
             return;
         }
 
-        PortalProcessor portalProcessor = entity.portalProcess;
-        if (portalProcessor != null) {
-            AxReviveMod.MANHUNT_COMPASS_MANAGER.recordPortalEntry(
-                player,
-                source,
-                portalProcessor.getEntryPosition()
-            );
-        }
+        PortalProcessor portalProcessor = (PortalProcessor) (Object) this;
+        AxReviveMod.MANHUNT_COMPASS_MANAGER.recordPortalEntry(
+            player,
+            source,
+            portalProcessor.getEntryPosition()
+        );
     }
 }
