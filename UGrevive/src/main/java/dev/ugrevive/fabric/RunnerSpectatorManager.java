@@ -1,4 +1,4 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -21,6 +21,8 @@ public final class RunnerSpectatorManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Type MAP_TYPE = new TypeToken<Map<String, RunnerState>>() {}.getType();
     private static final Path DATA_PATH = FabricLoader.getInstance().getConfigDir()
+        .resolve("ugrevive-runner-states.json");
+    private static final Path LEGACY_DATA_PATH = FabricLoader.getInstance().getConfigDir()
         .resolve("axrevive-runner-states.json");
 
     private final Map<UUID, RunnerState> runnerStates = new HashMap<>();
@@ -100,6 +102,29 @@ public final class RunnerSpectatorManager {
 
     private void load() {
         if (!Files.exists(DATA_PATH)) {
+            if (Files.exists(LEGACY_DATA_PATH)) {
+                try {
+                    Map<String, RunnerState> loaded = GSON.fromJson(
+                        Files.readString(LEGACY_DATA_PATH, StandardCharsets.UTF_8),
+                        MAP_TYPE
+                    );
+                    if (loaded != null) {
+                        runnerStates.clear();
+                        for (Map.Entry<String, RunnerState> entry : loaded.entrySet()) {
+                            try {
+                                RunnerState state = entry.getValue();
+                                if (state != null && GameType.isValidId(state.gameModeId)) {
+                                    runnerStates.put(UUID.fromString(entry.getKey()), state);
+                                }
+                            } catch (IllegalArgumentException ignored) {
+                            }
+                        }
+                        save();
+                    }
+                } catch (IOException e) {
+                    throw new IllegalStateException("Unable to migrate legacy UGrevive runner data", e);
+                }
+            }
             return;
         }
 
@@ -116,16 +141,16 @@ public final class RunnerSpectatorManager {
                 try {
                     RunnerState state = entry.getValue();
                     if (state == null || !GameType.isValidId(state.gameModeId)) {
-                        AxReviveMod.LOGGER.warn("Skipping invalid UGRevive runner state for {}.", entry.getKey());
+                        UGreviveMod.LOGGER.warn("Skipping invalid UGrevive runner state for {}.", entry.getKey());
                         continue;
                     }
                     runnerStates.put(UUID.fromString(entry.getKey()), state);
                 } catch (IllegalArgumentException e) {
-                    AxReviveMod.LOGGER.warn("Skipping invalid UGRevive runner UUID {}.", entry.getKey());
+                    UGreviveMod.LOGGER.warn("Skipping invalid UGrevive runner UUID {}.", entry.getKey());
                 }
             }
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to read UGRevive runner data", e);
+            throw new IllegalStateException("Unable to read UGrevive runner data", e);
         }
     }
 
@@ -138,7 +163,7 @@ public final class RunnerSpectatorManager {
             }
             Files.writeString(DATA_PATH, GSON.toJson(serializable, MAP_TYPE), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to save UGRevive runner data", e);
+            throw new IllegalStateException("Unable to save UGrevive runner data", e);
         }
     }
 

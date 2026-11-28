@@ -3,17 +3,17 @@
 Recommended profile: Minecraft Java 26.3, Java 25, Fabric Loader 0.20.1.
 `install-server.sh` downloads the default profile and verifies Modrinth SHA-512
 hashes or the WorldReset GitHub SHA-256 hash. The release ZIP includes only the
-UGRevive jar; all third-party mod jars are downloaded from their upstream
+UGrevive jar; all third-party mod jars are downloaded from their upstream
 sources when you install.
 
 | Mod | Recommended version | Profile | Role | Project/download page | License |
 |---|---|---|---|---|---|
-| UGRevive | 1.5.0+mc26.3 | Included | Revive integration and WorldReset compatibility | [GitHub release](https://github.com/BORYgerget/axrevive/releases/tag/v1.5.0) | MIT |
+| UGrevive | 1.5.0+mc26.3 | Included | Revive integration and WorldReset compatibility | [GitHub release](https://github.com/BORYgerget/Revival_Manhunt-UGrevive/releases/tag/v1.5.0) | MIT |
 | Fabric API | 0.167.0+26.3 | Default | Required by the Fabric server mods | [Modrinth](https://modrinth.com/mod/fabric-api) | Apache-2.0 |
-| Universal Graves | 3.13.0+26.3 | Default | Grave storage and UI for UGRevive | [Modrinth](https://modrinth.com/mod/universal-graves) | LGPL-3.0-only |
+| Universal Graves | 3.13.0+26.3 | Default | Grave storage and UI for UGrevive | [Modrinth](https://modrinth.com/mod/universal-graves) | LGPL-3.0-only |
 | Polymer (bundled) | 0.18.7+26.3 | Default | Required Universal Graves dependency | [Modrinth](https://modrinth.com/mod/polymer) | LGPL-3.0-only |
 | ManHunt | 18+mod | Default | Manhunt roles and multiple-runner integration | [Modrinth](https://modrinth.com/datapack/manhunt_pack) | MIT |
-| WorldReset | 0.2.2+26.3 | Default | In-place world resets and UGRevive reset hook | [GitHub release](https://github.com/Libreh/WorldReset/releases/tag/0.2.2%2B26.3) | LGPL-3.0 |
+| WorldReset | 0.2.2+26.3 | Default | In-place world resets and UGrevive reset hook | [GitHub release](https://github.com/Libreh/WorldReset/releases/tag/0.2.2%2B26.3) | LGPL-3.0 |
 | Fabric Language Kotlin | 1.14.2+kotlin.2.4.21 | Default | Required by WorldReset | [Modrinth](https://modrinth.com/mod/fabric-language-kotlin) | Apache-2.0 |
 | Player Roles | 1.11.0+26.3 | Default | Optional role/config support | [Modrinth](https://modrinth.com/mod/player-roles) | MIT |
 | Custom Piglin Bartering | 1.10.0+MC26.3.x | Optional | Optional bartering changes; not required for revival | [Modrinth](https://modrinth.com/mod/custom-piglin-bartering) | MIT |

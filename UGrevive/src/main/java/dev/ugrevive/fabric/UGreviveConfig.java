@@ -1,4 +1,4 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -9,9 +9,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class AxReviveConfig {
+public class UGreviveConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("axrevive.json");
+    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("ugrevive.json");
+    private static final Path LEGACY_CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("axrevive.json");
 
     private int baseCost = 1;
     private int multiplier = 2;
@@ -21,17 +22,28 @@ public class AxReviveConfig {
     private boolean teleportOnRevive = true;
     private boolean carryOverExcessDeposit = true;
 
-    public static AxReviveConfig load() {
-        AxReviveConfig config = new AxReviveConfig();
+    public static UGreviveConfig load() {
+        UGreviveConfig config = new UGreviveConfig();
         if (Files.exists(CONFIG_PATH)) {
             try {
                 String json = Files.readString(CONFIG_PATH, StandardCharsets.UTF_8);
-                AxReviveConfig loaded = GSON.fromJson(json, AxReviveConfig.class);
+                UGreviveConfig loaded = GSON.fromJson(json, UGreviveConfig.class);
                 if (loaded != null) {
                     config = loaded;
                 }
             } catch (IOException e) {
-                throw new IllegalStateException("Unable to read UGRevive config", e);
+                throw new IllegalStateException("Unable to read UGrevive config", e);
+            }
+        } else if (Files.exists(LEGACY_CONFIG_PATH)) {
+            try {
+                String json = Files.readString(LEGACY_CONFIG_PATH, StandardCharsets.UTF_8);
+                UGreviveConfig loaded = GSON.fromJson(json, UGreviveConfig.class);
+                if (loaded != null) {
+                    config = loaded;
+                    save(config);
+                }
+            } catch (IOException e) {
+                throw new IllegalStateException("Unable to migrate legacy UGrevive config", e);
             }
         } else {
             save(config);
@@ -39,12 +51,12 @@ public class AxReviveConfig {
         return config;
     }
 
-    public static void save(AxReviveConfig config) {
+    public static void save(UGreviveConfig config) {
         try {
             Files.createDirectories(CONFIG_PATH.getParent());
-            Files.writeString(CONFIG_PATH, GSON.toJson(config, AxReviveConfig.class), StandardCharsets.UTF_8);
+            Files.writeString(CONFIG_PATH, GSON.toJson(config, UGreviveConfig.class), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to save UGRevive config", e);
+            throw new IllegalStateException("Unable to save UGrevive config", e);
         }
     }
 

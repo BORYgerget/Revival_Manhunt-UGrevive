@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MODS_DIR = ROOT / "mods"
-USER_AGENT = "Easy-Revival-Manhunt/1.5.0 (https://github.com/BORYgerget/axrevive)"
+USER_AGENT = "UGrevive Easy-Revival-Manhunt/1.5.0 (https://github.com/BORYgerget/Revival_Manhunt-UGrevive)"
 MODRINTH_PROJECTS = [
     ("P7dR8mSH", "0.167.0+26.3"),
     ("yn9u3ypm", "3.13.0+26.3"),
@@ -32,7 +32,7 @@ WORLDRESET_URL = (
     "0.2.2%2B26.3/worldreset-0.2.2%2B26.3.jar"
 )
 WORLDRESET_SHA256 = "9f4e5e76d9db60a06ce96a256822e88ce62cce70321f9d1fc0b0c73a3862b0e3"
-UGREVIVE_JAR = "UGRevive-fabric-mc26.3-1.5.0+mc26.3.jar"
+UGREVIVE_JAR = "UGrevive-fabric-mc26.3-1.5.0+mc26.3.jar"
 
 
 def fetch_json(url):
@@ -132,7 +132,7 @@ def main():
     if not ugrevive_path.is_file():
         raise FileNotFoundError(
             f"{UGREVIVE_JAR} is missing. Use the Easy Revival Manhunt release setup ZIP "
-            "or build UGRevive and place its 26.3 jar in ./mods."
+            "or build UGrevive and place its 26.3 jar in ./mods."
         )
 
     for project_id, version_number in MODRINTH_PROJECTS:

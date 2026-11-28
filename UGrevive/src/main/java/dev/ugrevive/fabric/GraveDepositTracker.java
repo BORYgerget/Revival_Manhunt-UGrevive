@@ -1,4 +1,4 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
 import eu.pb4.graves.grave.Grave;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,7 +22,7 @@ public final class GraveDepositTracker {
     private final String currencyId;
 
     public GraveDepositTracker() {
-        String configuredCurrency = AxReviveMod.CONFIG.getCurrencyMaterial().toLowerCase(Locale.ROOT);
+        String configuredCurrency = UGreviveMod.CONFIG.getCurrencyMaterial().toLowerCase(Locale.ROOT);
         currencyId = configuredCurrency.contains(":") ? configuredCurrency : "minecraft:" + configuredCurrency;
     }
 
@@ -38,10 +38,10 @@ public final class GraveDepositTracker {
         }
 
         UUID ownerId = grave.getProfile().id();
-        int requiredCost = AxReviveMod.DATA_MANAGER.getCurrentCost(ownerId);
-        int alreadyDeposited = AxReviveMod.DATA_MANAGER.getPendingDeposit(ownerId);
+        int requiredCost = UGreviveMod.DATA_MANAGER.getCurrentCost(ownerId);
+        int alreadyDeposited = UGreviveMod.DATA_MANAGER.getPendingDeposit(ownerId);
         int offered = payment.getCount();
-        int accepted = AxReviveMod.CONFIG.isCarryOverExcessDeposit()
+        int accepted = UGreviveMod.CONFIG.isCarryOverExcessDeposit()
             ? offered
             : Math.min(offered, Math.max(0, requiredCost - alreadyDeposited));
 
@@ -57,39 +57,39 @@ public final class GraveDepositTracker {
     }
 
     private void processDeposit(Grave grave, UUID ownerId, ServerPlayer depositor, int amountAdded) {
-        int requiredCost = AxReviveMod.DATA_MANAGER.getCurrentCost(ownerId);
-        long pending = (long) AxReviveMod.DATA_MANAGER.getPendingDeposit(ownerId) + amountAdded;
+        int requiredCost = UGreviveMod.DATA_MANAGER.getCurrentCost(ownerId);
+        long pending = (long) UGreviveMod.DATA_MANAGER.getPendingDeposit(ownerId) + amountAdded;
 
         if (pending < requiredCost) {
-            AxReviveMod.DATA_MANAGER.setPendingDeposit(ownerId, (int) pending);
+            UGreviveMod.DATA_MANAGER.setPendingDeposit(ownerId, (int) pending);
             sendToParties(depositor, onlineOwner(ownerId),
                 "Revive deposit: " + pending + "/" + requiredCost + " " + currencyName() + ".");
             return;
         }
 
         int overpaid = (int) Math.min(pending - requiredCost, Integer.MAX_VALUE);
-        int carryOver = AxReviveMod.CONFIG.isCarryOverExcessDeposit() ? overpaid : 0;
-        AxReviveMod.DATA_MANAGER.setPendingDeposit(ownerId, carryOver);
+        int carryOver = UGreviveMod.CONFIG.isCarryOverExcessDeposit() ? overpaid : 0;
+        UGreviveMod.DATA_MANAGER.setPendingDeposit(ownerId, carryOver);
 
         ServerPlayer owner = onlineOwner(ownerId);
-        AxReviveMod.RUNNER_SPECTATOR_MANAGER.onRevived(ownerId, owner);
+        UGreviveMod.RUNNER_SPECTATOR_MANAGER.onRevived(ownerId, owner);
         DeathTracker.clear(ownerId);
-        boolean teleported = owner == null || !AxReviveMod.CONFIG.isTeleportOnRevive()
+        boolean teleported = owner == null || !UGreviveMod.CONFIG.isTeleportOnRevive()
             || teleportToGrave(owner, grave);
 
         ServerPlayer recipient = owner != null ? owner : depositor;
-        if (AxReviveMod.CONFIG.isAutoCollectRemainingItems()) {
+        if (UGreviveMod.CONFIG.isAutoCollectRemainingItems()) {
             collectRemainingItems(recipient, grave);
         }
 
-        AxReviveMod.DATA_MANAGER.recordRevive(ownerId);
-        AxReviveMod.SCOREBOARD_MANAGER.refreshCurrent();
-        int nextCost = AxReviveMod.DATA_MANAGER.getCurrentCost(ownerId);
+        UGreviveMod.DATA_MANAGER.recordRevive(ownerId);
+        UGreviveMod.SCOREBOARD_MANAGER.refreshCurrent();
+        int nextCost = UGreviveMod.DATA_MANAGER.getCurrentCost(ownerId);
         String message = "Revived the grave owner for " + requiredCost + " " + currencyName()
             + ". Next revive cost: " + nextCost + ".";
         sendToParties(depositor, owner, message);
         if (!teleported) {
-            AxReviveMod.sendMessage(depositor, "The payment succeeded, but the grave owner could not be teleported.");
+            UGreviveMod.sendMessage(depositor, "The payment succeeded, but the grave owner could not be teleported.");
         }
     }
 
@@ -132,10 +132,10 @@ public final class GraveDepositTracker {
 
     private boolean teleportToGrave(ServerPlayer owner, Grave grave) {
         var location = grave.getLocation();
-        MinecraftServer server = AxReviveMod.getServer();
+        MinecraftServer server = UGreviveMod.getServer();
         ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, location.world()));
         if (level == null) {
-            AxReviveMod.LOGGER.warn("Could not resolve grave world for owner {}.", owner.getUUID());
+            UGreviveMod.LOGGER.warn("Could not resolve grave world for owner {}.", owner.getUUID());
             return false;
         }
 
@@ -152,7 +152,7 @@ public final class GraveDepositTracker {
     }
 
     private ServerPlayer onlineOwner(UUID ownerId) {
-        MinecraftServer server = AxReviveMod.getServer();
+        MinecraftServer server = UGreviveMod.getServer();
         return server == null ? null : server.getPlayerList().getPlayer(ownerId);
     }
 
@@ -161,9 +161,9 @@ public final class GraveDepositTracker {
     }
 
     private void sendToParties(ServerPlayer depositor, ServerPlayer owner, String message) {
-        AxReviveMod.sendMessage(depositor, message);
+        UGreviveMod.sendMessage(depositor, message);
         if (owner != null && owner != depositor) {
-            AxReviveMod.sendMessage(owner, message);
+            UGreviveMod.sendMessage(owner, message);
         }
     }
 }

@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "dev.axrevive.fabric.mixin",
+  "package": "dev.ugrevive.fabric.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "FoodDataAccessor",

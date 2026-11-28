@@ -1,4 +1,4 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -15,7 +15,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public final class ReviveScoreboardManager {
-    private static final String OBJECTIVE_NAME = "axrevive_cost";
+    private static final String OBJECTIVE_NAME = "ugrevive_cost";
     private static final int UPDATE_INTERVAL_TICKS = 40;
 
     private int ticksUntilUpdate;
@@ -28,7 +28,7 @@ public final class ReviveScoreboardManager {
     }
 
     public void refreshCurrent() {
-        MinecraftServer server = AxReviveMod.getServer();
+        MinecraftServer server = UGreviveMod.getServer();
         if (server != null) {
             refresh(server);
         }
@@ -54,11 +54,11 @@ public final class ReviveScoreboardManager {
 
         Set<String> visiblePlayers = new HashSet<>();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            if (!AxReviveMod.DATA_MANAGER.hasRecordedCost(player.getUUID())) {
+            if (!UGreviveMod.DATA_MANAGER.hasRecordedCost(player.getUUID())) {
                 continue;
             }
 
-            int cost = AxReviveMod.DATA_MANAGER.getCurrentCost(player.getUUID());
+            int cost = UGreviveMod.DATA_MANAGER.getCurrentCost(player.getUUID());
             if (cost <= 0) {
                 continue;
             }

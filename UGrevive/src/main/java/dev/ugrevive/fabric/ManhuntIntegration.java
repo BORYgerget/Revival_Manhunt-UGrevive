@@ -1,4 +1,4 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,7 +14,7 @@ public final class ManhuntIntegration {
     }
 
     public static boolean isRunner(ServerPlayer player) {
-        MinecraftServer server = AxReviveMod.getServer();
+        MinecraftServer server = UGreviveMod.getServer();
         if (server == null) {
             return false;
         }

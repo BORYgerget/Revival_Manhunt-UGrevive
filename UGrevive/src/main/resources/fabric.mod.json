@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "ugrevive",
   "version": "${version}",
-  "name": "UGRevive",
+  "name": "UGrevive",
   "description": "Server-side revives for Universal Graves, with ManHunt and WorldReset integrations.",
   "authors": [
     "BORYgerget"
@@ -14,7 +14,7 @@
   ],
   "entrypoints": {
     "main": [
-      "dev.axrevive.fabric.AxReviveMod"
+      "dev.ugrevive.fabric.UGreviveMod"
     ]
   },
   "depends": {

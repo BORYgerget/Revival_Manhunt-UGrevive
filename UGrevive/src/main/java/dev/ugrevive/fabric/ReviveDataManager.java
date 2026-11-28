@@ -1,4 +1,4 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -17,7 +17,8 @@ import java.util.UUID;
 public class ReviveDataManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Type MAP_TYPE = new TypeToken<Map<String, Integer>>() {}.getType();
-    private static final Path DATA_PATH = FabricLoader.getInstance().getConfigDir().resolve("axrevive-data.json");
+    private static final Path DATA_PATH = FabricLoader.getInstance().getConfigDir().resolve("ugrevive-data.json");
+    private static final Path LEGACY_DATA_PATH = FabricLoader.getInstance().getConfigDir().resolve("axrevive-data.json");
 
     private final Map<UUID, Integer> currentCosts = new HashMap<>();
     private final Map<UUID, Integer> pendingDeposits = new HashMap<>();
@@ -28,8 +29,27 @@ public class ReviveDataManager {
 
     public void load() {
         if (!Files.exists(DATA_PATH)) {
-            save();
-            return;
+            if (Files.exists(LEGACY_DATA_PATH)) {
+                try {
+                    String json = Files.readString(LEGACY_DATA_PATH, StandardCharsets.UTF_8);
+                    Map<String, Integer> loaded = GSON.fromJson(json, MAP_TYPE);
+                    if (loaded != null) {
+                        for (Map.Entry<String, Integer> entry : loaded.entrySet()) {
+                            try {
+                                currentCosts.put(UUID.fromString(entry.getKey()), Math.max(1, entry.getValue()));
+                            } catch (IllegalArgumentException ignored) {
+                            }
+                        }
+                    }
+                    save();
+                    return;
+                } catch (IOException e) {
+                    throw new IllegalStateException("Unable to migrate legacy UGrevive data", e);
+                }
+            } else {
+                save();
+                return;
+            }
         }
 
         try {
@@ -48,7 +68,7 @@ public class ReviveDataManager {
                 }
             }
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to read UGRevive data", e);
+            throw new IllegalStateException("Unable to read UGrevive data", e);
         }
     }
 
@@ -61,12 +81,12 @@ public class ReviveDataManager {
             }
             Files.writeString(DATA_PATH, GSON.toJson(serializable, MAP_TYPE), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalStateException("Unable to save UGRevive data", e);
+            throw new IllegalStateException("Unable to save UGrevive data", e);
         }
     }
 
     public int getCurrentCost(UUID uuid) {
-        return currentCosts.getOrDefault(uuid, AxReviveMod.CONFIG.getBaseCost());
+        return currentCosts.getOrDefault(uuid, UGreviveMod.CONFIG.getBaseCost());
     }
 
     public boolean hasRecordedCost(UUID uuid) {
@@ -80,8 +100,8 @@ public class ReviveDataManager {
 
     public void recordRevive(UUID uuid) {
         int current = getCurrentCost(uuid);
-        int multiplier = AxReviveMod.CONFIG.getMultiplier();
-        int maxCost = AxReviveMod.CONFIG.getMaxCost();
+        int multiplier = UGreviveMod.CONFIG.getMultiplier();
+        int maxCost = UGreviveMod.CONFIG.getMaxCost();
         long nextCost = (long) current * multiplier;
         if (maxCost > 0) {
             nextCost = Math.min(nextCost, maxCost);

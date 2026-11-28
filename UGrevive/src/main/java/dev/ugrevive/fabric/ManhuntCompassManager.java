@@ -1,4 +1,4 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -44,7 +44,7 @@ public final class ManhuntCompassManager {
             return;
         }
 
-        MinecraftServer server = AxReviveMod.getServer();
+        MinecraftServer server = UGreviveMod.getServer();
         if (server == null) {
             return;
         }

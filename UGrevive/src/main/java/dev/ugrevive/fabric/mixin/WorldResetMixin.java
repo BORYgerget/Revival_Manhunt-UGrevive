@@ -1,6 +1,6 @@
-package dev.axrevive.fabric.mixin;
+package dev.ugrevive.fabric.mixin;
 
-import dev.axrevive.fabric.AxReviveMod;
+import dev.ugrevive.fabric.UGreviveMod;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,12 +11,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "me.libreh.worldreset.world.ResetManager", remap = false)
 public abstract class WorldResetMixin {
     @Inject(method = "resetWorlds", at = @At("HEAD"), remap = false)
-    private void axrevive$captureWorldBorderBeforeReset(CallbackInfo callbackInfo) {
-        AxReviveMod.beforeWorldReset();
+    private void ugrevive$captureWorldBorderBeforeReset(CallbackInfo callbackInfo) {
+        UGreviveMod.beforeWorldReset();
     }
 
     @Inject(method = "resetWorlds", at = @At("RETURN"), remap = false)
     private void ugrevive$finishReset(CallbackInfo callbackInfo) {
-        AxReviveMod.onWorldReset();
+        UGreviveMod.onWorldReset();
     }
 }

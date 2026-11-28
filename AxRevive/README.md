@@ -1,4 +1,4 @@
-# AxRevive
+# AxRevive 1.0.0 for Paper
 
 A small companion plugin for **AxGraves** (Artillex Studios) that adds a
 "pay diamonds to instantly revive" mechanic.
@@ -92,7 +92,7 @@ mvn clean package
 This still needs internet access to `repo.papermc.io` for `paper-api`
 (that one *is* a normal public repo, no special step needed for it).
 
-The resulting jar (`target/AxRevive-1.0.0.jar`) goes in your server's
+The resulting jar (`target/AxRevive-Paper-1.0.0.jar`) goes in your server's
 `plugins/` folder alongside `AxGraves.jar`.
 
 ### If it still fails to find classes at compile time

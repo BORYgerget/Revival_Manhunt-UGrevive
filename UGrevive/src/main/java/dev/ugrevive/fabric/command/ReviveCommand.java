@@ -1,10 +1,10 @@
-package dev.axrevive.fabric.command;
+package dev.ugrevive.fabric.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import dev.axrevive.fabric.AxReviveMod;
+import dev.ugrevive.fabric.UGreviveMod;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -52,7 +52,7 @@ public final class ReviveCommand {
     }
 
     private static int costFor(CommandContext<CommandSourceStack> context, UUID targetUuid, String targetName) {
-        int cost = AxReviveMod.DATA_MANAGER.getCurrentCost(targetUuid);
+        int cost = UGreviveMod.DATA_MANAGER.getCurrentCost(targetUuid);
         context.getSource().sendSuccess(
             () -> Component.literal("Current revive cost for " + targetName + ": " + cost),
             false
@@ -61,8 +61,8 @@ public final class ReviveCommand {
     }
 
     private static int resetFor(CommandContext<CommandSourceStack> context, UUID targetUuid, String targetName) {
-        AxReviveMod.DATA_MANAGER.reset(targetUuid);
-        AxReviveMod.SCOREBOARD_MANAGER.refreshCurrent();
+        UGreviveMod.DATA_MANAGER.reset(targetUuid);
+        UGreviveMod.SCOREBOARD_MANAGER.refreshCurrent();
         context.getSource().sendSuccess(
             () -> Component.literal("Revive cost reset for " + targetName + "."),
             false
@@ -71,8 +71,8 @@ public final class ReviveCommand {
     }
 
     private static int resetAll(CommandContext<CommandSourceStack> context) {
-        AxReviveMod.DATA_MANAGER.resetAll();
-        AxReviveMod.SCOREBOARD_MANAGER.refreshCurrent();
+        UGreviveMod.DATA_MANAGER.resetAll();
+        UGreviveMod.SCOREBOARD_MANAGER.refreshCurrent();
         context.getSource().sendSuccess(
             () -> Component.literal("Revive costs reset for all players."),
             true
@@ -81,7 +81,7 @@ public final class ReviveCommand {
     }
 
     private static int statusFor(CommandContext<CommandSourceStack> context, UUID targetUuid, String targetName) {
-        int cost = AxReviveMod.DATA_MANAGER.getCurrentCost(targetUuid);
+        int cost = UGreviveMod.DATA_MANAGER.getCurrentCost(targetUuid);
         context.getSource().sendSuccess(
             () -> Component.literal(targetName + " has current revive cost " + cost + "."),
             false
@@ -90,8 +90,8 @@ public final class ReviveCommand {
     }
 
     private static UUID resolvePlayerUuid(String playerName) {
-        ServerPlayer player = AxReviveMod.getServer() != null
-            ? AxReviveMod.getServer().getPlayerList().getPlayerByName(playerName)
+        ServerPlayer player = UGreviveMod.getServer() != null
+            ? UGreviveMod.getServer().getPlayerList().getPlayerByName(playerName)
             : null;
         if (player == null) {
             return UUID.nameUUIDFromBytes(("OfflinePlayer:" + playerName).getBytes());

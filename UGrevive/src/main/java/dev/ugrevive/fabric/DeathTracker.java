@@ -1,4 +1,4 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;

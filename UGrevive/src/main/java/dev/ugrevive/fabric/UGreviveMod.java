@@ -1,7 +1,7 @@
-package dev.axrevive.fabric;
+package dev.ugrevive.fabric;
 
-import dev.axrevive.fabric.command.ReviveCommand;
-import dev.axrevive.fabric.mixin.FoodDataAccessor;
+import dev.ugrevive.fabric.command.ReviveCommand;
+import dev.ugrevive.fabric.mixin.FoodDataAccessor;
 import eu.pb4.graves.GravesApi;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -27,9 +27,9 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.Collection;
 
-public class AxReviveMod implements ModInitializer {
-    public static final Logger LOGGER = LoggerFactory.getLogger("UGRevive");
-    public static final AxReviveConfig CONFIG = AxReviveConfig.load();
+public class UGreviveMod implements ModInitializer {
+    public static final Logger LOGGER = LoggerFactory.getLogger("UGrevive");
+    public static final UGreviveConfig CONFIG = UGreviveConfig.load();
     public static final ReviveDataManager DATA_MANAGER = new ReviveDataManager();
     public static final GraveDepositTracker DEPOSIT_TRACKER = new GraveDepositTracker();
     public static final ReviveScoreboardManager SCOREBOARD_MANAGER = new ReviveScoreboardManager();
@@ -93,7 +93,7 @@ public class AxReviveMod implements ModInitializer {
             SCOREBOARD_MANAGER.refreshCurrent();
         });
         ServerTickEvents.END_SERVER_TICK.register(SCOREBOARD_MANAGER::tick);
-        LOGGER.info("UGRevive Fabric mod initialized.");
+        LOGGER.info("UGrevive Fabric mod initialized.");
     }
 
     public static MinecraftServer getServer() {
@@ -145,7 +145,7 @@ public class AxReviveMod implements ModInitializer {
             FoodData food = player.getFoodData();
             food.setFoodLevel(20);
             food.setSaturation(5.0F);
-            ((FoodDataAccessor) (Object) food).axrevive$setExhaustionLevel(0.0F);
+            ((FoodDataAccessor) (Object) food).ugrevive$setExhaustionLevel(0.0F);
 
             PlayerAdvancements advancements = player.getAdvancements();
             for (AdvancementHolder advancement : allAdvancements) {

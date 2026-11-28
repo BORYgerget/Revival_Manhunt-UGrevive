@@ -1,6 +1,6 @@
-# UGRevive
+# UGrevive
 
-UGRevive is a server-side Fabric mod for Minecraft 26.2 and 26.3. It connects
+UGrevive is a server-side Fabric mod for Minecraft 26.2 and 26.3. It connects
 revival payments to [Universal Graves](https://modrinth.com/mod/universal-graves)
 and is intended primarily for multiplayer Manhunt, including games with
 multiple runners.
@@ -9,26 +9,28 @@ multiple runners.
 
 Hold the configured currency and right-click the Universal Graves block. The
 default currency is diamonds. Universal Graves displays its grave contents in
-an output-only menu, so UGRevive uses the grave's block interaction for
+an output-only menu, so UGrevive uses the grave's block interaction for
 payments; right-click with an empty hand to open the normal grave inventory.
 Partial payments are tracked per grave owner.
 
-After the configured cost is paid, UGRevive can collect the remaining grave
+After the configured cost is paid, UGrevive can collect the remaining grave
 items, equip recovered armor and offhand items, teleport an online owner above
-the grave, and increase that owner's next revive cost. Items that do not fit
-are dropped instead of discarded.
+the grave, and increase that owner's next revive cost. For balance and for fun,
+revival doubles the next revive cost by default (a 2x multiplier). Items that
+do not fit are dropped instead of discarded.
 
 ## Configuration and commands
 
 The existing config and player-data filenames are deliberately retained for
-upgrades: `config/axrevive.json`, `config/axrevive-data.json`, and
-`config/axrevive-runner-states.json`. Default settings are a one-diamond base
+upgrades: `config/ugrevive.json`, `config/ugrevive-data.json`, and
+`config/ugrevive-runner-states.json`. Existing legacy `axrevive*.json` files
+are migrated automatically. Default settings are a one-diamond base
 cost, a 2x next-cost multiplier, no maximum cost, automatic item collection,
 teleporting, and carry-over of excess payment.
 
-When upgrading, stop the server and remove the old AxRevive jar and FaGraves
-jar before adding UGRevive, Universal Graves, Polymer, and Fabric API. Do not
-keep both AxRevive and UGRevive jars in `mods/`. Keep the existing AxRevive
+When upgrading, stop the server and remove the old legacy mod jar and FaGraves
+jar before adding UGrevive, Universal Graves, Polymer, and Fabric API. Do not
+keep both the previous mod and UGrevive jars in `mods/`. Keep the existing
 config and data files if you want to retain settings and revive costs.
 
 Use `/revive cost [player]` to view a cost, `/revive status` to view your
@@ -41,12 +43,14 @@ players are shown in the `Revive Cost` sidebar.
 The ManHunt integration reads the vanilla scoreboard team named `runners`,
 which the included ManHunt pack uses. Add each runner with
 `/team join runners <player>`; every team member is handled independently.
-Each dead runner stays in spectator mode until revived or the world is reset.
+When a runner dies, they automatically enter spectator mode. They remain
+spectators and do not enter survival again unless they are revived or a world
+reset occurs. Each revival or world reset puts them back into survival.
 When no runner is in the compass holder's dimension, a hunter compass points
 to the nearest recorded runner portal in that dimension.
 
 WorldReset compatibility is built in and optional at runtime. When WorldReset
-finishes a reset, UGRevive clears revive costs and death/portal records,
+finishes a reset, UGrevive clears revive costs and death/portal records,
 restores runner game modes, refreshes the scoreboard, restores online players
 to full health and hunger, clears their advancement progress, and restores the
 world border snapshot. This lets a new run begin without restarting the server
@@ -55,7 +59,7 @@ is not bundled with the mod.
 
 ## Offline-mode servers
 
-UGRevive does not require Mojang account authentication and works with
+UGrevive does not require Mojang account authentication and works with
 `online-mode=false`. SkinRestorer is an optional third-party mod that can
 restore skins in offline mode. Offline mode does not authenticate player
 identities, however: use a correctly configured trusted proxy or a private

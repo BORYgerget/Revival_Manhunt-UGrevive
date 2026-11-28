@@ -21,7 +21,7 @@ if (fabricApiVersion == null || universalGravesVersion == null) {
 version = "${providers.gradleProperty('mod_version').get()}+mc${minecraftVersion}"
 group = providers.gradleProperty("group").get()
 base {
-    archivesName = "UGRevive-fabric-mc${minecraftVersion}"
+    archivesName = "UGrevive-fabric-mc${minecraftVersion}"
 }
 
 repositories {

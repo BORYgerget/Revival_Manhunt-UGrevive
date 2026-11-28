@@ -1,6 +1,6 @@
-package dev.axrevive.fabric.mixin;
+package dev.ugrevive.fabric.mixin;
 
-import dev.axrevive.fabric.AxReviveMod;
+import dev.ugrevive.fabric.UGreviveMod;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PortalProcessor.class)
 public abstract class PortalProcessorMixin {
     @Inject(method = "getPortalDestination", at = @At("RETURN"))
-    private void axrevive$recordRunnerPortal(
+    private void ugrevive$recordRunnerPortal(
         ServerLevel source,
         Entity entity,
         CallbackInfoReturnable<TeleportTransition> callbackInfo
@@ -27,7 +27,7 @@ public abstract class PortalProcessorMixin {
         }
 
         PortalProcessor portalProcessor = (PortalProcessor) (Object) this;
-        AxReviveMod.MANHUNT_COMPASS_MANAGER.recordPortalEntry(
+        UGreviveMod.MANHUNT_COMPASS_MANAGER.recordPortalEntry(
             player,
             source,
             portalProcessor.getEntryPosition()
