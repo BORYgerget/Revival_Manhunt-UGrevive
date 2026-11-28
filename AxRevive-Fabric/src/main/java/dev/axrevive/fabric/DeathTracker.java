@@ -24,4 +24,8 @@ public final class DeathTracker {
     public static void clear(UUID uuid) {
         LAST_DEATH_LOCATIONS.remove(uuid);
     }
+
+    public static void clearAll() {
+        LAST_DEATH_LOCATIONS.clear();
+    }
 }

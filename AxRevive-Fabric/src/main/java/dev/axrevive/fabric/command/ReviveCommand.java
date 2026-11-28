@@ -8,6 +8,7 @@ import dev.axrevive.fabric.AxReviveMod;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.UUID;
@@ -36,6 +37,9 @@ public final class ReviveCommand {
                     ServerPlayer player = context.getSource().getPlayer();
                     return resetFor(context, player.getUUID(), player.getName().getString());
                 })
+                .then(Commands.literal("all")
+                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                    .executes(context -> resetAll(context)))
                 .then(Commands.argument("player", StringArgumentType.word())
                     .executes(context -> resetFor(context,
                         resolvePlayerUuid(context.getArgument("player", String.class)),
@@ -58,9 +62,20 @@ public final class ReviveCommand {
 
     private static int resetFor(CommandContext<CommandSourceStack> context, UUID targetUuid, String targetName) {
         AxReviveMod.DATA_MANAGER.reset(targetUuid);
+        AxReviveMod.SCOREBOARD_MANAGER.refreshCurrent();
         context.getSource().sendSuccess(
             () -> Component.literal("Revive cost reset for " + targetName + "."),
             false
+        );
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int resetAll(CommandContext<CommandSourceStack> context) {
+        AxReviveMod.DATA_MANAGER.resetAll();
+        AxReviveMod.SCOREBOARD_MANAGER.refreshCurrent();
+        context.getSource().sendSuccess(
+            () -> Component.literal("Revive costs reset for all players."),
+            true
         );
         return Command.SINGLE_SUCCESS;
     }
