@@ -7,12 +7,28 @@ versions.
 
 When diamonds are added to a FaGraves grave, AxRevive tracks the deposit
 toward that owner's revive cost. Once paid, it removes the cost, optionally
-collects the remaining items, teleports the online owner to the grave, and
-increases that owner's next cost by the configured multiplier.
+collects the remaining items, equips recovered armor and offhand items,
+teleports the online owner one block above the grave, and increases that
+owner's next cost by the configured multiplier. Items that do not fit are
+dropped rather than lost.
 
 The settings are generated in `config/axrevive.json`. Defaults are a one-diamond
 base cost, a 2x multiplier, no maximum cost, automatic collection, teleporting,
 and carry-over of excess payment.
+
+AxRevive also displays positive revive costs for online players in the
+`Revive Cost` sidebar, updating every two seconds. Use `/revive` or
+`/revive cost [player]` to view a cost, `/revive status` to view your status,
+and `/revive reset [player]` to reset a cost. Operators can use
+`/revive reset all` to reset every player's cost.
+
+ManHunt and WorldReset integrations are optional. With ManHunt installed,
+dead runners stay in spectator mode until revived or the world is reset.
+When no runner is in the compass holder's dimension, the hunter compass points
+to the nearest recorded runner portal in that dimension. A WorldReset resets
+all revive costs, restores runner game modes, and clears recorded portal
+locations. Without ManHunt, revival and scoreboard features continue to work
+as usual.
 
 Use Java 25 and Gradle to build each version:
 

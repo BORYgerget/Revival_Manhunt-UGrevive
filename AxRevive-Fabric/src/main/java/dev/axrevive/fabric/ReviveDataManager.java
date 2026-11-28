@@ -69,6 +69,10 @@ public class ReviveDataManager {
         return currentCosts.getOrDefault(uuid, AxReviveMod.CONFIG.getBaseCost());
     }
 
+    public boolean hasRecordedCost(UUID uuid) {
+        return currentCosts.containsKey(uuid);
+    }
+
     public void setCurrentCost(UUID uuid, int cost) {
         currentCosts.put(uuid, Math.max(1, cost));
         save();
@@ -89,6 +93,12 @@ public class ReviveDataManager {
     public void reset(UUID uuid) {
         currentCosts.remove(uuid);
         pendingDeposits.remove(uuid);
+        save();
+    }
+
+    public void resetAll() {
+        currentCosts.clear();
+        pendingDeposits.clear();
         save();
     }
 

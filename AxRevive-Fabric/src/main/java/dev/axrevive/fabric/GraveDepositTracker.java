@@ -5,7 +5,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 
@@ -26,6 +28,7 @@ public final class GraveDepositTracker {
     private final Field menuContainerField;
     private final Method graveOwnerIdMethod;
     private final Method graveLocationMethod;
+    private final Method graveSelectedHotbarSlotMethod;
     private final Method locationResolveLevelMethod;
     private final Method locationXMethod;
     private final Method locationYMethod;
@@ -46,6 +49,7 @@ public final class GraveDepositTracker {
             menuContainerField = accessibleField(graveMenuClass, "graveContainer");
             graveOwnerIdMethod = graveClass.getMethod("ownerId");
             graveLocationMethod = graveClass.getMethod("location");
+            graveSelectedHotbarSlotMethod = graveClass.getMethod("selectedHotbarSlot");
             locationResolveLevelMethod = locationClass.getMethod("resolveLevel", MinecraftServer.class);
             locationXMethod = locationClass.getMethod("x");
             locationYMethod = locationClass.getMethod("y");
@@ -145,14 +149,16 @@ public final class GraveDepositTracker {
         AxReviveMod.DATA_MANAGER.setPendingDeposit(session.ownerId, carryOver);
 
         ServerPlayer owner = onlineOwner(session.ownerId);
-        ServerPlayer recipient = owner != null ? owner : depositor;
-        if (AxReviveMod.CONFIG.isAutoCollectRemainingItems()) {
-            collectRemainingItems(recipient, (Container) container);
-        }
-
+        AxReviveMod.RUNNER_SPECTATOR_MANAGER.onRevived(session.ownerId, owner);
+        DeathTracker.clear(session.ownerId);
         boolean teleported = true;
         if (owner != null && AxReviveMod.CONFIG.isTeleportOnRevive()) {
             teleported = teleportToGrave(owner, session.grave);
+        }
+
+        ServerPlayer recipient = owner != null ? owner : depositor;
+        if (AxReviveMod.CONFIG.isAutoCollectRemainingItems()) {
+            collectRemainingItems(recipient, (Container) container, session.grave);
         }
 
         depositor.closeContainer();
@@ -161,6 +167,7 @@ public final class GraveDepositTracker {
         }
 
         AxReviveMod.DATA_MANAGER.recordRevive(session.ownerId);
+        AxReviveMod.SCOREBOARD_MANAGER.refreshCurrent();
         int nextCost = AxReviveMod.DATA_MANAGER.getCurrentCost(session.ownerId);
         String message = "Revived the grave owner for " + requiredCost + " " + currencyName()
             + ". Next revive cost: " + nextCost + ".";
@@ -207,7 +214,8 @@ public final class GraveDepositTracker {
         return remaining == 0;
     }
 
-    private void collectRemainingItems(ServerPlayer recipient, Container inventory) {
+    private void collectRemainingItems(ServerPlayer recipient, Container inventory, Object grave) {
+        int selectedHotbarSlot = ((Number) invoke(graveSelectedHotbarSlotMethod, grave)).intValue();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack stack = inventory.getItem(slot);
             if (stack.isEmpty()) {
@@ -216,14 +224,38 @@ public final class GraveDepositTracker {
 
             ItemStack remainder = stack.copy();
             inventory.setItem(slot, ItemStack.EMPTY);
-            recipient.getInventory().add(remainder);
-            if (!remainder.isEmpty()) {
-                ServerLevel level = (ServerLevel) recipient.level();
-                level.addFreshEntity(new ItemEntity(
-                    level, recipient.getX(), recipient.getY(), recipient.getZ(), remainder
-                ));
+            int inventorySlot = inventorySlotForDisplaySlot(slot, selectedHotbarSlot);
+            EquipmentSlot equipmentSlot = inventorySlot < 0
+                ? null
+                : Inventory.EQUIPMENT_SLOT_MAPPING.get(inventorySlot);
+
+            if (equipmentSlot != null && (equipmentSlot.isArmor() || equipmentSlot == EquipmentSlot.OFFHAND)) {
+                ItemStack displaced = recipient.getItemBySlot(equipmentSlot);
+                recipient.setItemSlot(equipmentSlot, remainder);
+                if (!displaced.isEmpty()) {
+                    storeOrDrop(recipient, displaced);
+                }
+            } else {
+                storeOrDrop(recipient, remainder);
             }
         }
+    }
+
+    private void storeOrDrop(ServerPlayer recipient, ItemStack stack) {
+        recipient.getInventory().add(stack);
+        if (!stack.isEmpty()) {
+            ServerLevel level = (ServerLevel) recipient.level();
+            level.addFreshEntity(new ItemEntity(
+                level, recipient.getX(), recipient.getY(), recipient.getZ(), stack
+            ));
+        }
+    }
+
+    private static int inventorySlotForDisplaySlot(int displaySlot, int selectedHotbarSlot) {
+        if (displaySlot <= 0 || displaySlot > 40) {
+            return -1;
+        }
+        return displaySlot <= selectedHotbarSlot ? displaySlot - 1 : displaySlot;
     }
 
     private boolean teleportToGrave(ServerPlayer owner, Object grave) {
@@ -236,7 +268,7 @@ public final class GraveDepositTracker {
         }
 
         double x = ((Number) invoke(locationXMethod, location)).doubleValue() + 0.5;
-        double y = ((Number) invoke(locationYMethod, location)).doubleValue();
+        double y = ((Number) invoke(locationYMethod, location)).doubleValue() + 1.0;
         double z = ((Number) invoke(locationZMethod, location)).doubleValue() + 0.5;
         float yaw = ((Number) invoke(locationYawMethod, location)).floatValue();
         float pitch = ((Number) invoke(locationPitchMethod, location)).floatValue();
