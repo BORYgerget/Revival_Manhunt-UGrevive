@@ -1,7 +1,7 @@
 # UGrevive: Easy Revival Manhunt
 
 **UGrevive: Easy Revival Manhunt** is a preconfigured, server-first Minecraft Java setup
-for Manhunt games with multiple runners. The release includes a ready-to-run
+for Manhunt games with single or multiple runners. The release includes a ready-to-run
 starter pack and the precompiled **UGrevive** server mod; a short installer
 fetches Minecraft's official Fabric server files and the required third-party
 mods from their upstream sources.
