@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Reapplies world border and reissues hunter compasses",
+    "min_format": 84,
+    "max_format": 100
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "config_version": 9,
+  "pool_size": 2,
+  "preload_distance": "0",
+  "spoof_dimension": false,
+  "countdown_sounds": true,
+  "restart_message": true,
+  "stop_triggers": [
+    {
+      "type": "worldreset:advancement",
+      "advancement": "minecraft:nether/uneasy_alliance"
+    }
+  ],
+  "reset_triggers": [],
+  "seed": "",
+  "spawn_near": {
+    "type": "none",
+    "target": "",
+    "offset": 0,
+    "require_surface": false
+  },
+  "reset_on_load": {
+    "effects": false,
+    "health": false,
+    "hunger": false,
+    "statistics": false,
+    "advancements": true,
+    "experience": false,
+    "inventory": true,
+    "recipes": false,
+    "attributes": false,
+    "gamemode": "survival",
+    "time_of_day": 1000,
+    "clear_weather": false
+  }
+}

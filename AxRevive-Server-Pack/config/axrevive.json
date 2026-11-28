@@ -1,0 +1,9 @@
+{
+  "baseCost": 1,
+  "multiplier": 2,
+  "maxCost": -1,
+  "currencyMaterial": "minecraft:diamond",
+  "autoCollectRemainingItems": true,
+  "teleportOnRevive": true,
+  "carryOverExcessDeposit": true
+}

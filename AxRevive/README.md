@@ -3,6 +3,12 @@
 A small companion plugin for **AxGraves** (Artillex Studios) that adds a
 "pay diamonds to instantly revive" mechanic.
 
+> **Legacy status:** This is the original Paper plugin edition (v1.0.0). It
+> works with AxGraves only and provides a simpler plugin-form revival system.
+> It is outdated and will not receive further updates or bug fixes. Its source
+> is available in the [Paper source archive](https://github.com/BORYgerget/axrevive/releases/download/v1.4.5/AxRevive-Paper-1.0.0-source.zip).
+> The maintained edition is the Fabric mod.
+
 ## How it works
 
 1. A player dies, AxGraves spawns their grave as usual.

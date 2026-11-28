@@ -31,6 +31,15 @@ preserves the current world border, restores online players to full health and
 hunger, and clears their advancement progress. Without ManHunt, revival and
 scoreboard features continue to work as usual.
 
+AxRevive is primarily focused on multiplayer Manhunt and has integrations
+with FaGraves, ManHunt, and WorldReset. The latest release also includes a
+[sanitized Minecraft 26.3 server setup pack](https://github.com/BORYgerget/axrevive/releases/download/v1.4.5/AxRevive-Manhunt-Server-Setup-26.3.zip)
+with configuration, datapacks, a startup script, and a mod/version manifest.
+It intentionally excludes Minecraft and third-party mod binaries,
+world/player data, and credentials; install those dependencies from their
+official sources. See the root [README](../README.md) for the legacy Paper
+plugin status and project disclosure.
+
 Use Java 25 and Gradle to build each version:
 
 ```bash
