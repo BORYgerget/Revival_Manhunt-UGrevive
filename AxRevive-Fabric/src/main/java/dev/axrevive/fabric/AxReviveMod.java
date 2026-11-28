@@ -1,6 +1,7 @@
 package dev.axrevive.fabric;
 
 import dev.axrevive.fabric.command.ReviveCommand;
+import dev.axrevive.fabric.mixin.FoodDataAccessor;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -8,13 +9,21 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.food.FoodData;
+import net.minecraft.world.level.border.WorldBorder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
+import java.util.Collection;
 
 public class AxReviveMod implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("AxRevive");
@@ -25,6 +34,7 @@ public class AxReviveMod implements ModInitializer {
     public static final RunnerSpectatorManager RUNNER_SPECTATOR_MANAGER = new RunnerSpectatorManager();
     public static final ManhuntCompassManager MANHUNT_COMPASS_MANAGER = new ManhuntCompassManager();
     private static MinecraftServer server;
+    private static BorderSnapshot borderSnapshot;
 
     @Override
     public void onInitialize() {
@@ -80,11 +90,76 @@ public class AxReviveMod implements ModInitializer {
             throw new IllegalStateException("World reset completed before the server started");
         }
 
+        restoreWorldBorder();
         DATA_MANAGER.resetAll();
         SCOREBOARD_MANAGER.refreshCurrent();
         RUNNER_SPECTATOR_MANAGER.onWorldReset(server);
         MANHUNT_COMPASS_MANAGER.clear();
         DeathTracker.clearAll();
+        resetOnlinePlayers();
+    }
+
+    public static void beforeWorldReset() {
+        if (server == null) {
+            throw new IllegalStateException("World reset started before the server started");
+        }
+
+        WorldBorder border = server.overworld().getWorldBorder();
+        borderSnapshot = new BorderSnapshot(new WorldBorder.Settings(border), border.getAbsoluteMaxSize());
+    }
+
+    private static void restoreWorldBorder() {
+        if (borderSnapshot == null) {
+            LOGGER.warn("No world border snapshot was captured before WorldReset completed.");
+            return;
+        }
+
+        borderSnapshot.restore(server.overworld().getWorldBorder(), server.overworld().getGameTime());
+        borderSnapshot = null;
+    }
+
+    private static void resetOnlinePlayers() {
+        Collection<AdvancementHolder> allAdvancements = server.getAdvancements().getAllAdvancements();
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            player.setHealth(player.getMaxHealth());
+
+            FoodData food = player.getFoodData();
+            food.setFoodLevel(20);
+            food.setSaturation(5.0F);
+            ((FoodDataAccessor) (Object) food).axrevive$setExhaustionLevel(0.0F);
+
+            PlayerAdvancements advancements = player.getAdvancements();
+            for (AdvancementHolder advancement : allAdvancements) {
+                AdvancementProgress progress = advancements.getOrStartProgress(advancement);
+                ArrayList<String> completedCriteria = new ArrayList<>();
+                progress.getCompletedCriteria().forEach(completedCriteria::add);
+                for (String criterion : completedCriteria) {
+                    advancements.revoke(advancement, criterion);
+                }
+            }
+            advancements.flushDirty(player, true);
+        }
+    }
+
+    private record BorderSnapshot(WorldBorder.Settings settings, int absoluteMaxSize) {
+        private void restore(WorldBorder border, long gameTime) {
+            border.setAbsoluteMaxSize(absoluteMaxSize);
+            border.setCenter(settings.centerX(), settings.centerZ());
+            border.setDamagePerBlock(settings.damagePerBlock());
+            border.setSafeZone(settings.safeZone());
+            border.setWarningBlocks(settings.warningBlocks());
+            border.setWarningTime(settings.warningTime());
+            if (settings.lerpTime() > 0) {
+                border.lerpSizeBetween(
+                    settings.size(),
+                    settings.lerpTarget(),
+                    settings.lerpTime(),
+                    gameTime
+                );
+            } else {
+                border.setSize(settings.size());
+            }
+        }
     }
 
     public static void sendMessage(ServerPlayer player, String text) {

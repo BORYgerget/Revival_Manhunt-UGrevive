@@ -26,9 +26,10 @@ ManHunt and WorldReset integrations are optional. With ManHunt installed,
 dead runners stay in spectator mode until revived or the world is reset.
 When no runner is in the compass holder's dimension, the hunter compass points
 to the nearest recorded runner portal in that dimension. A WorldReset resets
-all revive costs, restores runner game modes, and clears recorded portal
-locations. Without ManHunt, revival and scoreboard features continue to work
-as usual.
+all revive costs, restores runner game modes, clears recorded portal locations,
+preserves the current world border, restores online players to full health and
+hunger, and clears their advancement progress. Without ManHunt, revival and
+scoreboard features continue to work as usual.
 
 Use Java 25 and Gradle to build each version:
 
